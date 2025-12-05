@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - Biblioteca UNMB</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Registro de Estudiante</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="apellido">Apellido</label>
+                <input type="text" id="apellido" required>
+            </div>
+            <div class="form-group">
+                <label for="codigo">Código Universitario (7 dígitos)</label>
+                <input type="text" id="codigo" pattern="[0-9]{7}" maxlength="7" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email (será tu usuario)</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="celular">Celular</label>
+                <input type="text" id="celular" required>
+            </div>
+            <button type="submit">Registrarse</button>
+        </form>
+
+        <div class="links">
+            <p>¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+        </div>
+    </div>
+
+    <script>
+        function generarContrasena() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#';
+            let pass = '';
+            for (let i = 0; i < 10; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return pass;
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellido = document.getElementById('apellido').value.trim();
+            const codigo = document.getElementById('codigo').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const celular = document.getElementById('celular').value.trim();
+
+            // Validación de código universitario
+            if (codigo.length !== 7 || isNaN(codigo)) {
+                alert('El código universitario debe tener exactamente 7 dígitos numéricos.');
+                return;
+            }
+
+            // Generar contraseña temporal
+            const contrasena = generarContrasena();
+
+            // Guardar en localStorage para usar en login
+            localStorage.setItem('usuarioTemporal', JSON.stringify({
+                email: email,
+                password: contrasena,
+                nombreCompleto: nombre + ' ' + apellido
+            }));
+
+            // Mostrar mensaje con credenciales
+            alert(
+                '¡Registro exitoso!\n\n' +
+                'Tu usuario es: ' + email + '\n' +
+                'Tu contraseña temporal es: ' + contrasena + '\n\n' +
+                'Se te redirigirá al inicio de sesión.'
+            );
+
+            // Redirigir a index.html (o indexd.html si ese es el nombre real)
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+</html>
